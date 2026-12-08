@@ -6,6 +6,9 @@ export interface ConfigFormProps {
   onChange?: (path: string, value: string, included: boolean) => void;
 }
 
+export { UpdatesDiagnosticsPanel, type UpdatesDiagnosticsPanelProps } from './UpdatesDiagnosticsPanel.js';
+export type { UpdatesDiagnosticsBridge, UpdatesDiagnosticsSnapshot } from './updatesTypes.js';
+
 /** Minimal Solid binder — expand with real controls per FormControlKind. */
 export const ConfigForm: Component<ConfigFormProps> = (props) => (
   <div class="configui-form">

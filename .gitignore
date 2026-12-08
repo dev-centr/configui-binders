@@ -17,6 +17,10 @@
 !avalonia/**
 !web/
 !web/**
+web/node_modules/
+**/.dub/
+*.lib
+*.pdb
 !/.github/
 !/.github/workflows/
 !/.github/workflows/encoding-guard.yml

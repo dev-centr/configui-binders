@@ -1,4 +1,11 @@
 export type { ConfigDocumentJson, FormControlKind, FormRowJson } from './types.js';
+export type {
+  InstallChannel,
+  UpdatePolicy,
+  UpdateStatus,
+  UpdatesDiagnosticsBridge,
+  UpdatesDiagnosticsSnapshot,
+} from './updatesTypes.js';
 
 /**
  * Host apps fetch merged JSON from `uniconfig dump` or WASM uniconfig-core later.

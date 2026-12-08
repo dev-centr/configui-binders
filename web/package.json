@@ -1,17 +1,32 @@
 {
   "name": "@dev-centr/configui-web",
-  "version": "0.1.0",
-  "description": "Solid + TypeScript ConfigUI form binder for the web",
+  "version": "0.2.0",
+  "description": "Solid, React, and DOM ConfigUI form and Updates & Diagnostics binders for the web",
   "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
-    ".": "./src/index.ts",
-    "./solid": "./src/ConfigForm.tsx"
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./solid": "./src/ConfigForm.tsx",
+    "./solid/updates": "./src/UpdatesDiagnosticsPanel.tsx",
+    "./dom": {
+      "types": "./dist/dom.d.ts",
+      "import": "./dist/dom.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "import": "./dist/react.js"
+    }
   },
   "scripts": {
+    "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit"
   },
   "peerDependencies": {
-    "solid-js": "^1.9.0"
+    "solid-js": ">=1.9.0 <3.0.0"
   },
   "devDependencies": {
     "solid-js": "^1.9.9",
