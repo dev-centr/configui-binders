@@ -3,9 +3,11 @@
 !LICENSE
 !README.adoc
 !AGENTS.md
+!dlangui/
 !dlangui/dub.sdl
 !dlangui/source/
 !dlangui/source/**
+!dui/
 !dui/dub.sdl
 !dui/source/
 !dui/source/**
