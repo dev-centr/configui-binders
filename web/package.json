@@ -1,5 +1,5 @@
 {
-  "name": "@dev-centr/configui-web",
+  "name": "@devcentr/configui-web",
   "version": "0.2.0",
   "description": "Solid, React, and DOM ConfigUI form and Updates & Diagnostics binders for the web",
   "type": "module",

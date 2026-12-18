@@ -9,6 +9,6 @@ export type {
 
 /**
  * Host apps fetch merged JSON from `uniconfig dump` or WASM uniconfig-core later.
- * Next.js: import from `@dev-centr/configui-web/solid` inside a client component.
+ * Next.js: import from `@devcentr/configui-web/solid` inside a client component.
  */
-export const PACKAGE = '@dev-centr/configui-web';
+export const PACKAGE = '@devcentr/configui-web';
