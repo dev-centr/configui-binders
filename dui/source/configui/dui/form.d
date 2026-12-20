@@ -72,24 +72,9 @@ Widget buildConfigForm(ConfigNode root, void delegate() @trusted onDirty, Config
     const gf = opts.groupFilter.strip.toLower;
     auto allRows = flattenFormRows(root);
 
-    Widget[] kids;
-    string currentGroup = "__init__";
-    Widget[] groupRows;
-
-    void flushGroup()
-    {
-        if (!groupRows.length)
-            return;
-        Widget[] cardKids;
-        if (currentGroup.length && currentGroup != "__init__")
-            cardKids ~= Label(currentGroup, LabelStyle.title3);
-        cardKids ~= groupRows;
-        kids ~= hintSurface(
-            VStack(cardKids).spacing(10).padding(16)
-                .width(Length.percent(100)).alignItems(AlignItems.Stretch),
-            SurfaceRole.card, true);
-        groupRows = null;
-    }
+    string[] groupOrder;
+    FormRow[][string] byGroup;
+    string activeSection;
 
     foreach (row; allRows)
     {
@@ -97,8 +82,7 @@ Widget buildConfigForm(ConfigNode root, void delegate() @trusted onDirty, Config
         {
             if (gf.length || q.length)
                 continue;
-            flushGroup();
-            currentGroup = row.label;
+            activeSection = row.label;
             continue;
         }
         if (gf.length && row.group.strip.toLower != gf)
@@ -106,15 +90,25 @@ Widget buildConfigForm(ConfigNode root, void delegate() @trusted onDirty, Config
         if (q.length && !rowMatchesQuery(row, q))
             continue;
 
-        const grp = row.group.length ? row.group : (currentGroup == "__init__" ? "" : currentGroup);
-        if (grp != currentGroup)
-        {
-            flushGroup();
-            currentGroup = grp;
-        }
-        groupRows ~= buildFieldRow(row, onDirty, opts);
+        const grp = row.group.length ? row.group : activeSection;
+        if (grp !in byGroup)
+            groupOrder ~= grp;
+        byGroup[grp] ~= row;
     }
-    flushGroup();
+
+    Widget[] kids;
+    foreach (grp; groupOrder)
+    {
+        Widget[] cardKids;
+        if (grp.length)
+            cardKids ~= Label(grp, LabelStyle.title3);
+        foreach (row; byGroup[grp])
+            cardKids ~= buildFieldRow(row, onDirty, opts);
+        kids ~= hintSurface(
+            VStack(cardKids).spacing(10).padding(16)
+                .width(Length.percent(100)).alignItems(AlignItems.Stretch),
+            SurfaceRole.card, true);
+    }
 
     if (!kids.length)
     {
