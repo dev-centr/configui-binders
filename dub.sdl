@@ -1,0 +1,5 @@
+name "configui-binders"
+description "UniConfig ConfigUI toolkit binders (DUI and companion frontends)"
+license "MIT"
+targetType "none"
+subPackage "dui"

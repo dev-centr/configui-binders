@@ -1,5 +1,6 @@
 *
 !.gitignore
+!dub.sdl
 !LICENSE
 !README.adoc
 !AGENTS.md
