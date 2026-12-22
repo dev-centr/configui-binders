@@ -8,7 +8,7 @@ targetType "library"
 sourcePaths "source"
 importPaths "source"
 
-dependency "uniconfig-core" repository="git+https://github.com/dev-centr/uniconfig-core.git" version="93a65883cbf015a284612de52ca42ef8eb00e6bd"
+dependency "uniconfig-core" repository="git+https://github.com/dev-centr/uniconfig-core.git" version="3c3641c26f08372ad6602314bf6309a79696ef55"
 dependency "dui" version="~>0.1.19"
 dependency "dew" version="~>0.1.21"
 dependency "tgc" version="~>0.2.0"
