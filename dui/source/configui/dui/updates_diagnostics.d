@@ -2,7 +2,7 @@ module configui.dui.updates_diagnostics;
 
 import app_essentials;
 import dew;
-import dui.deep_link;
+import dui.navigation.deep_link;
 import dui.state;
 import dui.updates_diagnostics;
 import std.process : browse;

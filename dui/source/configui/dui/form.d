@@ -2,9 +2,12 @@ module configui.dui.form;
 
 import configui.dui.registry : CustomWidgetRegistry;
 import dew;
-import dui.components : Badge, BadgeVariant, Label, StyledButton, SwitchControl;
+import dui.controls.button : StyledButton;
+import dui.controls.text : boundTextField;
+import dui.controls.toggle : SwitchControl;
+import dui.display.badge : Badge, BadgeVariant;
+import dui.display.text : Label;
 import dui.theme : ButtonVariant, LabelStyle;
-import dui.forms : boundTextField;
 import dui.state : State;
 import dui.theme_paint : hintSurface, SurfaceRole;
 import std.algorithm : canFind, clamp;

@@ -1,7 +1,8 @@
 module configui.dui.banner;
 
 import dew;
-import dui.components : Label, StyledButton;
+import dui.controls.button : StyledButton;
+import dui.display.text : Label;
 import dui.theme : ButtonVariant, LabelStyle;
 import std.format : format;
 import std.path : baseName, dirName;
