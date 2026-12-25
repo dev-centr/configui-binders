@@ -1,6 +1,6 @@
 name "configui-dui"
 description "ConfigUI form and Updates & Diagnostics binder for dui/dew"
-version "0.4.0"
+version "0.4.1"
 authors "DevCentr"
 license "MIT"
 
@@ -9,7 +9,7 @@ sourcePaths "source"
 importPaths "source"
 
 dependency "uniconfig-core" repository="git+https://github.com/dev-centr/uniconfig-core.git" version="3c3641c26f08372ad6602314bf6309a79696ef55"
-dependency "dui" version="~>0.5.0"
+dependency "dui" version="~>0.7.0"
 dependency "dew" version="~>0.1.25"
 dependency "tgc" version="~>0.2.0"
 dependency "app-essentials" repository="git+https://github.com/dev-centr/app-essentials.git" version="ea359818b357652d000018c0b19161c1534e892d"
