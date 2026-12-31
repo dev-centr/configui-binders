@@ -12,4 +12,4 @@ dependency "uniconfig-core" repository="git+https://github.com/dev-centr/uniconf
 dependency "dui" version="~>0.8.0"
 dependency "dew" version="~>0.1.27"
 dependency "tgc" version="~>0.2.0"
-dependency "app-essentials" repository="git+https://github.com/dev-centr/app-essentials.git" version="ea359818b357652d000018c0b19161c1534e892d"
+dependency "app-essentials" repository="git+https://github.com/dev-centr/app-essentials.git" version="557da2bbb3c16aed09f83c8bccb2ba32bb5fd177"
