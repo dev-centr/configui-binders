@@ -108,61 +108,63 @@ export const UpdatesDiagnosticsPanel: Component<UpdatesDiagnosticsPanelProps> = 
                 <h3 style="margin:0;font-size:15px;font-weight:600;">Version &amp; Updates</h3>
                 <span style={badgeStyle}>v{s().currentVersion}</span>
                 <span style={badgeStyle}>build {s().buildId}</span>
-                <span style={badgeStyle}>{s().installChannel}</span>
+                <span style={badgeStyle}>{s().storefrontName || s().installChannel}</span>
               </div>
               <p style="margin:0 0 10px 0;font-size:13px;opacity:0.85;">{s().statusMessage}</p>
-              <Show when={s().managedCommand}>
-                {(cmd) => (
-                  <p style={`${monoStyle}margin:0 0 10px 0;opacity:0.8;`}>
-                    Upgrade command: {cmd()}
-                  </p>
-                )}
-              </Show>
-              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px;">
-                <button
-                  type="button"
-                  style={btnPrimary}
-                  disabled={busy()}
-                  onClick={() => void handleCheck()}
-                >
-                  {busy() ? 'Checking…' : 'Check for updates'}
-                </button>
-                <Show when={s().canApply}>
+              <Show when={!s().storeManaged}>
+                <Show when={s().managedCommand}>
+                  {(cmd) => (
+                    <p style={`${monoStyle}margin:0 0 10px 0;opacity:0.8;`}>
+                      Upgrade command: {cmd()}
+                    </p>
+                  )}
+                </Show>
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px;">
                   <button
                     type="button"
-                    style={btnSecondary}
+                    style={btnPrimary}
                     disabled={busy()}
-                    onClick={() => void handleInstall()}
+                    onClick={() => void handleCheck()}
                   >
-                    Install update &amp; restart
+                    {busy() ? 'Checking…' : 'Check for updates'}
                   </button>
-                </Show>
-                <Show when={s().releaseNotesUrl}>
-                  {(url) => (
+                  <Show when={s().canApply}>
                     <button
                       type="button"
                       style={btnSecondary}
-                      onClick={() => {
-                        if (props.onOpenExternal) props.onOpenExternal(url());
-                        else if (props.bridge.openExternal) void props.bridge.openExternal(url());
-                        else if (typeof window !== 'undefined') window.open(url(), '_blank');
-                      }}
+                      disabled={busy()}
+                      onClick={() => void handleInstall()}
                     >
-                      View release
+                      Install update &amp; restart
                     </button>
-                  )}
-                </Show>
-              </div>
-              <label style="display:inline-flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;">
-                <input
-                  type="checkbox"
-                  checked={s().autoCheckEnabled}
-                  onChange={async (e) => {
-                    setSnap(await props.bridge.setAutoCheck(e.currentTarget.checked));
-                  }}
-                />
-                <span>Check for updates automatically on startup</span>
-              </label>
+                  </Show>
+                  <Show when={s().releaseNotesUrl}>
+                    {(url) => (
+                      <button
+                        type="button"
+                        style={btnSecondary}
+                        onClick={() => {
+                          if (props.onOpenExternal) props.onOpenExternal(url());
+                          else if (props.bridge.openExternal) void props.bridge.openExternal(url());
+                          else if (typeof window !== 'undefined') window.open(url(), '_blank');
+                        }}
+                      >
+                        View release
+                      </button>
+                    )}
+                  </Show>
+                </div>
+                <label style="display:inline-flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;">
+                  <input
+                    type="checkbox"
+                    checked={s().autoCheckEnabled}
+                    onChange={async (e) => {
+                      setSnap(await props.bridge.setAutoCheck(e.currentTarget.checked));
+                    }}
+                  />
+                  <span>Check for updates automatically on startup</span>
+                </label>
+              </Show>
             </section>
 
             {/* Card 2: Debug Information */}
@@ -177,6 +179,22 @@ export const UpdatesDiagnosticsPanel: Component<UpdatesDiagnosticsPanelProps> = 
                 <span style={monoStyle}>{s().installChannel} / {s().updatePolicy}</span>
                 <strong>Companion Daemon</strong>
                 <span style={monoStyle}>{s().daemonStatus}</span>
+                <Show when={!s().storeManaged && s().watchStatus}>
+                  {(ws) => (
+                    <>
+                      <strong>Update Watch</strong>
+                      <span style={monoStyle}>{ws()}</span>
+                    </>
+                  )}
+                </Show>
+                <Show when={!s().storeManaged && s().wingetPublishedVersion}>
+                  {(wv) => (
+                    <>
+                      <strong>WinGet Published</strong>
+                      <span style={monoStyle}>v{wv()}</span>
+                    </>
+                  )}
+                </Show>
                 <strong>Config Dir</strong>
                 <span style={monoStyle}>{s().configDir}</span>
               </div>

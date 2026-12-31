@@ -44,9 +44,13 @@ export function mountUpdatesDiagnosticsPanel(
             <h3 style="margin:0;font-size:15px;font-weight:600;">Version &amp; Updates</h3>
             <span style="padding:2px 8px;border-radius:9999px;font-size:12px;font-weight:600;border:1px solid var(--border,rgba(128,128,128,0.3));">v${escapeHtml(snap.currentVersion)}</span>
             <span style="padding:2px 8px;border-radius:9999px;font-size:12px;font-weight:600;border:1px solid var(--border,rgba(128,128,128,0.3));">build ${escapeHtml(snap.buildId)}</span>
-            <span style="padding:2px 8px;border-radius:9999px;font-size:12px;font-weight:600;border:1px solid var(--border,rgba(128,128,128,0.3));">${escapeHtml(String(snap.installChannel))}</span>
+            <span style="padding:2px 8px;border-radius:9999px;font-size:12px;font-weight:600;border:1px solid var(--border,rgba(128,128,128,0.3));">${escapeHtml(String(snap.storefrontName || snap.installChannel))}</span>
           </div>
           <p style="margin:0 0 10px 0;font-size:13px;opacity:0.85;">${escapeHtml(snap.statusMessage)}</p>
+          ${
+            snap.storeManaged
+              ? ''
+              : `
           ${snap.managedCommand ? `<p style="font-family:monospace;font-size:12px;margin:0 0 10px 0;">Upgrade command: ${escapeHtml(snap.managedCommand)}</p>` : ''}
           <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
             <button data-act="check" ${busy ? 'disabled' : ''} style="padding:6px 12px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;background:var(--primary,#2563eb);color:#fff;border:none;">${busy ? 'Checking…' : 'Check for updates'}</button>
@@ -56,7 +60,8 @@ export function mountUpdatesDiagnosticsPanel(
           <label style="display:inline-flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;">
             <input data-act="autocheck" type="checkbox" ${snap.autoCheckEnabled ? 'checked' : ''} />
             <span>Check for updates automatically on startup</span>
-          </label>
+          </label>`
+          }
         </section>
 
         <section style="border:1px solid var(--border,rgba(128,128,128,0.28));border-radius:12px;padding:16px;background:var(--card,transparent);">
@@ -66,6 +71,8 @@ export function mountUpdatesDiagnosticsPanel(
             <strong>Toolkit</strong><span style="font-family:monospace;font-size:12px;">${escapeHtml(snap.toolkit)}</span>
             <strong>Channel / Policy</strong><span style="font-family:monospace;font-size:12px;">${escapeHtml(String(snap.installChannel))} / ${escapeHtml(String(snap.updatePolicy))}</span>
             <strong>Companion Daemon</strong><span style="font-family:monospace;font-size:12px;">${escapeHtml(snap.daemonStatus)}</span>
+            ${!snap.storeManaged && snap.watchStatus ? `<strong>Update Watch</strong><span style="font-family:monospace;font-size:12px;">${escapeHtml(snap.watchStatus)}</span>` : ''}
+            ${!snap.storeManaged && snap.wingetPublishedVersion ? `<strong>WinGet Published</strong><span style="font-family:monospace;font-size:12px;">v${escapeHtml(snap.wingetPublishedVersion)}</span>` : ''}
             <strong>Config Dir</strong><span style="font-family:monospace;font-size:12px;word-break:break-all;">${escapeHtml(snap.configDir)}</span>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;">

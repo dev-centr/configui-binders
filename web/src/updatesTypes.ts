@@ -2,6 +2,8 @@ export type InstallChannel =
   | 'direct'
   | 'winget'
   | 'msstore'
+  | 'appstore'
+  | 'store'
   | 'homebrew'
   | 'package_manager'
   | 'scoop'
@@ -41,6 +43,8 @@ export interface UpdatesDiagnosticsSnapshot {
   canApply: boolean;
   autoCheckEnabled: boolean;
   verboseLogging: boolean;
+  storeManaged?: boolean;
+  storefrontName?: string;
   downloadProgress?: number;
   logFilePath: string;
   logsDir: string;
@@ -49,13 +53,20 @@ export interface UpdatesDiagnosticsSnapshot {
   executablePath: string;
   osVersion: string;
   daemonStatus: string;
+  watchFeedUrl?: string;
+  packageManagerFeedUrl?: string;
+  wingetPublishedVersion?: string;
+  watchStatus?: string;
+  lastKnownGoodRepoUrl?: string;
+  cascadeTrace?: string[];
+  probeLogSummary?: string[];
   debugReportMarkdown: string;
   recentLogTail: string[];
 }
 
 export interface UpdatesDiagnosticsBridge {
   getSnapshot(): Promise<UpdatesDiagnosticsSnapshot>;
-  checkForUpdates(): Promise<UpdatesDiagnosticsSnapshot>;
+  checkForUpdates(forceFull?: boolean): Promise<UpdatesDiagnosticsSnapshot>;
   installUpdate(): Promise<UpdatesDiagnosticsSnapshot>;
   setAutoCheck(enabled: boolean): Promise<UpdatesDiagnosticsSnapshot>;
   setVerboseLogging(enabled: boolean): Promise<UpdatesDiagnosticsSnapshot>;
