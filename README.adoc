@@ -15,6 +15,10 @@ Binders consume `flattenFormRows` from link:https://github.com/dev-centr/uniconf
 | `@devcentr/configui-web` | TypeScript + Solid + React + DOM components (`ConfigForm`, `UpdatesDiagnosticsPanel`, `mountUpdatesDiagnosticsPanel`); embed in Tauri, Electron, Vite, or Next apps.
 |===
 
+== Changelog
+
+See `CHANGELOG.adoc`.
+
 == Engine (not here)
 
 * Syntax codecs, schema merge, catalog index — `uniconfig-core`

@@ -1,0 +1,7 @@
+= Changelog
+
+== 2027-01-01 — 0.5.2
+
+* Form rows show key lifecycle stage and support window.
+* Pin `uniconfig-core` to `78d1b3dec6e89e351681ef8b46e4cdd900f2965f` (`0.3.0`).
+* `configui-dlangui` `0.2.1` and `@devcentr/configui-web` `0.2.1` carry the same lifecycle fields.
