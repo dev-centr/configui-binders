@@ -23,6 +23,14 @@ export const ConfigForm: Component<ConfigFormProps> = (props) => (
           <label style={{ display: 'block', 'margin-left': `${row.depth * 0.5}rem` }}>
             {row.showIncludeToggle && <input type="checkbox" title="include" />}{' '}
             {row.label}
+            {row.lifecycleStage && row.lifecycleStage !== 'active' && (
+              <span>
+                {' '}
+                [{row.lifecycleStage}
+                {row.lifecycleSince ? ` since ${row.lifecycleSince}` : ''}
+                {row.lifecycleUntil ? ` until ${row.lifecycleUntil}` : ''}]
+              </span>
+            )}
             <Show when={row.kind === 'boolean'}>
               <input
                 type="checkbox"

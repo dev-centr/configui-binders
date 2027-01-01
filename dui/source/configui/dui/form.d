@@ -179,6 +179,9 @@ private Widget buildFieldRow(FormRow row, void delegate() @trusted onDirty, ref 
     headerKids ~= Label(row.label, LabelStyle.headline);
     if (row.restartRequired)
         headerKids ~= Badge("Restart required", BadgeVariant.outline);
+    auto life = lifecycleCaption(n);
+    if (life.length)
+        headerKids ~= Badge(life, BadgeVariant.outline);
     headerKids ~= Spacer();
 
     Widget control;

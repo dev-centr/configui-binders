@@ -9,6 +9,6 @@ targetType "library"
 sourcePaths "source"
 importPaths "source"
 
-dependency "uniconfig-core" repository="git+https://github.com/dev-centr/uniconfig-core.git" version="1718d2966911713de3b2ab396b0a78092e8690d4"
+dependency "uniconfig-core" repository="git+https://github.com/dev-centr/uniconfig-core.git" version="56cb9243f41e7947552e5e981222b413599be003"
 dependency "app-essentials" repository="git+https://github.com/dev-centr/app-essentials.git" version="74c87cc6bc6b69d1dab90468a38bf70cbfab9563"
 dependency "dlangui" repository="git+https://github.com/dlang-supplemental/dlangui.git" version="457ffb3c856bedba5fdcf481fc0d787e4c9c1da3"

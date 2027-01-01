@@ -66,6 +66,14 @@ private Widget fieldRow(FormRow row, void delegate() onDirty)
     header.addChild(t);
     box.addChild(header);
 
+    auto life = lifecycleCaption(n);
+    if (life.length)
+    {
+        auto badge = new TextWidget(null, to!dstring(life));
+        badge.fontSize(9).textColor(0xB45309).layoutWidth(FILL_PARENT);
+        box.addChild(badge);
+    }
+
     if (n.description.length)
     {
         auto d = new TextWidget(null, to!dstring(n.description));

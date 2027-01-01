@@ -10,6 +10,10 @@ export interface FormRowJson {
     enumValues?: string[];
     value?: string;
     schemaType?: string;
+    lifecycleStage?: string;
+    lifecycleSince?: string;
+    lifecycleUntil?: string;
+    lifecycleSuccessor?: string;
 }
 export interface ConfigDocumentJson {
     path: string;
