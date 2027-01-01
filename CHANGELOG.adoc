@@ -1,6 +1,12 @@
 = Changelog
 
-== 2027-01-01 — 0.5.2
+== 2027-01-01
+
+=== configui-dui 0.5.3
+
+* Bumped the DUI pin to `0.8.20` and released `configui-dui` `0.5.3`.
+
+=== 0.5.2
 
 * Form rows show key lifecycle stage and support window.
 * Pin `uniconfig-core` to `78d1b3dec6e89e351681ef8b46e4cdd900f2965f` (`0.3.0`).
