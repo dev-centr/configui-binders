@@ -17,7 +17,20 @@ import std.math : isNaN;
 import std.string : strip, toLower;
 import uniconfig.core;
 
-/// Options controlling `buildConfigForm` layout, filtering, and custom widget extensions.
+/// Invalid-config notice shown inline beneath a setting row (mirrors `ConfigFieldIssue` / `ConfigFieldError`).
+struct ConfigFormFieldError
+{
+    string filePath;
+    string fieldPath;
+    uint lineNumber;
+    uint columnNumber;
+    string code;
+    string message;
+    string rawLine;
+    string severity = "error";
+}
+
+/// Options controlling `buildConfigForm` layout, filtering, validation errors, and custom widget extensions.
 struct ConfigFormOptions
 {
     /// Optional case-insensitive filter matching field label, key, description, or group.
@@ -32,6 +45,10 @@ struct ConfigFormOptions
     bool embedInScrollView = true;
     /// Logical width hint used for wrapping description copy.
     float contentWidth = 560.0f;
+    /// Optional per-field invalid-config notices pushed by UniConfig daemon.
+    ConfigFormFieldError[][string] fieldErrors;
+    /// Optional hook to open a flagged config line in the user's default editor.
+    void delegate(const ref ConfigFormFieldError issue) @trusted onOpenErrorLine;
 }
 
 /// Persistent per-node text edit states so typing survives immediate rebuilds cleanly.
@@ -310,6 +327,55 @@ private Widget buildFieldRow(FormRow row, void delegate() @trusted onDirty, ref 
         colKids ~= Text(n.description).fontSize(12).wrap(true).width(Length.percent(100));
     if (row.kind != FormControlKind.boolean_)
         colKids ~= control;
+    if (n.path.length)
+    {
+        if (auto errs = n.path in opts.fieldErrors)
+        {
+            foreach (ref iss; *errs)
+            {
+                const copyIss = iss;
+                const title = copyIss.lineNumber > 0
+                    ? format("Invalid configuration (line %u): %s", copyIss.lineNumber, copyIss.message)
+                    : format("Invalid configuration: %s", copyIss.message);
+                const btnLabel = copyIss.lineNumber > 0
+                    ? format("Open line %u", copyIss.lineNumber)
+                    : "Open file";
+                auto openCb = () @trusted {
+                    if (opts.onOpenErrorLine !is null)
+                        opts.onOpenErrorLine(copyIss);
+                    else
+                    {
+                        static if (__traits(compiles, openFileAtLineInDefaultEditor(copyIss.filePath, copyIss.lineNumber, copyIss.columnNumber)))
+                        {
+                            openFileAtLineInDefaultEditor(copyIss.filePath, copyIss.lineNumber, copyIss.columnNumber);
+                        }
+                        else
+                        {
+                            import std.process : Config, spawnProcess;
+                            version (Windows)
+                            {
+                                import core.sys.windows.windows : ShellExecuteW, SW_SHOWNORMAL;
+                                import std.utf : toUTF16z;
+                                ShellExecuteW(null, "open"w.ptr, copyIss.filePath.toUTF16z, null, null, SW_SHOWNORMAL);
+                            }
+                            else
+                            {
+                                try spawnProcess(["xdg-open", copyIss.filePath], null, Config.detached);
+                                catch (Exception) {}
+                            }
+                        }
+                    }
+                };
+                colKids ~= hintSurface(
+                    HStack(
+                        Badge(copyIss.code.length ? copyIss.code : "invalid", BadgeVariant.destructive),
+                        Label(title, LabelStyle.caption).wrap(true).flexGrow(1).margin(0),
+                        StyledButton(btnLabel, ButtonVariant.bordered, openCb).margin(0)
+                    ).spacing(8).paddingXY(10, 6).width(Length.percent(100)).alignItems(AlignItems.Center),
+                    SurfaceRole.card, true);
+            }
+        }
+    }
     return VStack(colKids).spacing(5).width(Length.percent(100)).alignItems(AlignItems.Stretch);
 }
 
