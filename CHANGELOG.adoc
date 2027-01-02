@@ -5,6 +5,7 @@
 === App Updater launch gate
 
 * Uses app-essentials 0.3.2, so launch asks the suite App Updater and Check for updates talks to that service when it is running.
+* The dui binder now requires the same `~>0.3.2` range.
 
 === configui-dui 0.5.3
 
